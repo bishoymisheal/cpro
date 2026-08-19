@@ -8,7 +8,7 @@
   
   <!-- FontAwesome Icons & Google Fonts -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./style.css?v=2.0">
 </head>
 <body>
   <!-- Mobile Overlay Backdrop -->
@@ -201,6 +201,12 @@
 
         <!-- LECTURES VIEW -->
         <section id="lectures-tab" class="tab-content">
+          <div class="page-top-actions">
+            <button class="btn-back-to-home" onclick="navigateBack()">
+              <i class="fa-solid fa-arrow-right"></i>
+              <span>رجوع للخلف</span>
+            </button>
+          </div>
           <div class="section-title">
             <i class="fa-solid fa-book"></i>
             <span>قائمة المحاضرات والسكاشن الكاملة</span>
@@ -220,6 +226,12 @@
 
         <!-- CODE PLAYGROUND VIEW -->
         <section id="playground-tab" class="tab-content">
+          <div class="page-top-actions">
+            <button class="btn-back-to-home" onclick="navigateBack()">
+              <i class="fa-solid fa-arrow-right"></i>
+              <span>رجوع للخلف</span>
+            </button>
+          </div>
           <div class="playground-layout">
             <!-- Code Editor Side -->
             <div class="editor-box">
@@ -267,6 +279,12 @@
 
         <!-- PROBLEMS VIEW -->
         <section id="problems-tab" class="tab-content">
+          <div class="page-top-actions">
+            <button class="btn-back-to-home" onclick="navigateBack()">
+              <i class="fa-solid fa-arrow-right"></i>
+              <span>رجوع للخلف</span>
+            </button>
+          </div>
           <div class="problems-header">
             <div class="section-title" style="margin-bottom: 0;">
               <i class="fa-solid fa-code-commit"></i>
@@ -287,6 +305,12 @@
 
         <!-- QUIZZES VIEW -->
         <section id="quizzes-tab" class="tab-content">
+          <div class="page-top-actions">
+            <button class="btn-back-to-home" onclick="navigateBack()">
+              <i class="fa-solid fa-arrow-right"></i>
+              <span>رجوع للخلف</span>
+            </button>
+          </div>
           <div class="quiz-card" id="quiz-container">
             <!-- Rendered by app.js -->
           </div>
@@ -294,6 +318,12 @@
 
         <!-- CHEAT SHEET VIEW -->
         <section id="cheatsheet-tab" class="tab-content">
+          <div class="page-top-actions">
+            <button class="btn-back-to-home" onclick="navigateBack()">
+              <i class="fa-solid fa-arrow-right"></i>
+              <span>رجوع للخلف</span>
+            </button>
+          </div>
           <div class="section-title">
             <i class="fa-solid fa-book-bookmark"></i>
             <span>مرجع لغة C السريع</span>
@@ -344,6 +374,6 @@ if (p != NULL) {
   </div>
 
   <!-- Application Script -->
-  <script src="./app.js"></script>
+  <script src="./app.js?v=2.0"></script>
 </body>
 </html>

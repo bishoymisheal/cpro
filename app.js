@@ -742,12 +742,24 @@ const HASH_TAB_MAP = {
   'cheatsheet': 'cheatsheet-tab'
 };
 
+// Internal Navigation History Stack
+let navigationHistory = ['dashboard-tab'];
+
 // Navigation Back Handler
 function navigateBack() {
-  if (window.history.length > 1 && window.location.hash && window.location.hash !== '#dashboard' && window.location.hash !== '') {
-    window.history.back();
+  if (navigationHistory.length > 1) {
+    navigationHistory.pop(); // remove current active page
+    const previous = navigationHistory[navigationHistory.length - 1] || 'dashboard-tab';
+    if (previous.startsWith('lecture-')) {
+      const lecId = previous.replace('lecture-', '');
+      openLectureDetail(lecId, true, false);
+    } else {
+      switchTab(previous, true, false);
+    }
   } else {
-    switchTab('dashboard-tab');
+    // If no previous in stack, go to dashboard
+    navigationHistory = ['dashboard-tab'];
+    switchTab('dashboard-tab', true, false);
   }
 }
 
@@ -755,25 +767,23 @@ function navigateBack() {
 function handleRoute() {
   const rawHash = window.location.hash.replace(/^#\/?/, '').trim();
   if (!rawHash || rawHash === 'dashboard') {
-    switchTab('dashboard-tab', false);
+    switchTab('dashboard-tab', false, true);
     return;
   }
 
   if (rawHash.startsWith('lecture/')) {
     const lecId = rawHash.replace('lecture/', '').trim();
     if (APP_DATA.lectures.some(l => l.id === lecId)) {
-      currentLectureId = lecId;
-      renderLectureDetail(lecId);
-      switchTab('lecture-detail-tab', false);
+      openLectureDetail(lecId, false, true);
       return;
     }
   }
 
   const tabId = HASH_TAB_MAP[rawHash];
   if (tabId) {
-    switchTab(tabId, false);
+    switchTab(tabId, false, true);
   } else {
-    switchTab('dashboard-tab', false);
+    switchTab('dashboard-tab', false, true);
   }
 }
 
@@ -800,11 +810,17 @@ function initNavigation() {
   if (window.location.hash) {
     handleRoute();
   } else {
-    switchTab('dashboard-tab', false);
+    switchTab('dashboard-tab', false, true);
   }
 }
 
-function switchTab(tabId, pushHistory = true) {
+function switchTab(tabId, pushHistory = true, trackStack = true) {
+  if (trackStack) {
+    if (navigationHistory[navigationHistory.length - 1] !== tabId) {
+      navigationHistory.push(tabId);
+    }
+  }
+
   document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
   document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
 
@@ -823,7 +839,7 @@ function switchTab(tabId, pushHistory = true) {
   // Update Header Back Button visibility
   const backBtn = document.getElementById('header-back-btn');
   if (backBtn) {
-    if (tabId === 'dashboard-tab') {
+    if (tabId === 'dashboard-tab' && navigationHistory.length <= 1) {
       backBtn.classList.remove('visible');
     } else {
       backBtn.classList.add('visible');
@@ -917,10 +933,16 @@ function copyTheoryCode(btn) {
 }
 
 // Open Lecture Detail View
-function openLectureDetail(lecId, pushHistory = true) {
+function openLectureDetail(lecId, pushHistory = true, trackStack = true) {
   currentLectureId = lecId;
   renderLectureDetail(lecId);
-  switchTab('lecture-detail-tab', pushHistory);
+  if (trackStack) {
+    const historyKey = `lecture-${lecId}`;
+    if (navigationHistory[navigationHistory.length - 1] !== historyKey) {
+      navigationHistory.push(historyKey);
+    }
+  }
+  switchTab('lecture-detail-tab', pushHistory, false);
 }
 
 // Render Lectures List

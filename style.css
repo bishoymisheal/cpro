@@ -307,28 +307,30 @@ body {
   display: none;
   align-items: center;
   gap: 8px;
-  padding: 8px 14px;
+  padding: 8px 16px;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid var(--border-glass);
-  color: var(--text-main);
+  background: linear-gradient(135deg, rgba(0, 242, 254, 0.18), rgba(121, 40, 202, 0.25));
+  border: 1px solid var(--primary-cyan);
+  color: #ffffff;
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: 0.88rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.25);
+  transition: all 0.25s ease;
+  white-space: nowrap;
 }
 
 .header-back-btn.visible {
-  display: inline-flex;
+  display: inline-flex !important;
   animation: fadeInRight 0.25s ease forwards;
 }
 
 .header-back-btn:hover {
-  background: rgba(0, 242, 254, 0.12);
-  border-color: var(--primary-cyan);
-  color: var(--primary-cyan);
+  background: var(--primary-cyan);
+  color: #000;
   transform: translateX(3px);
+  box-shadow: 0 0 25px rgba(0, 242, 254, 0.5);
 }
 
 .header-back-btn i {
@@ -337,7 +339,48 @@ body {
 }
 
 .header-back-btn:hover i {
-  transform: translateX(3px);
+  transform: translateX(4px);
+}
+
+/* In-Page Back Actions Bar */
+.page-top-actions {
+  display: flex;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.btn-back-to-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-md);
+  color: var(--primary-cyan);
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
+}
+
+.btn-back-to-home:hover {
+  background: rgba(0, 242, 254, 0.15);
+  border-color: var(--primary-cyan);
+  color: #ffffff;
+  transform: translateX(4px);
+  box-shadow: var(--shadow-neon);
+}
+
+.btn-back-to-home i {
+  font-size: 0.95rem;
+  transition: transform 0.2s ease;
+}
+
+.btn-back-to-home:hover i {
+  transform: translateX(4px);
 }
 
 @keyframes fadeInRight {
