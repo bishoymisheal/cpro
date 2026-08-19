@@ -722,6 +722,61 @@ function closeMobileSidebar() {
   }
 }
 
+// Routing and Hash Maps
+const TAB_HASH_MAP = {
+  'dashboard-tab': 'dashboard',
+  'lectures-tab': 'lectures',
+  'lecture-detail-tab': 'lecture',
+  'playground-tab': 'playground',
+  'problems-tab': 'problems',
+  'quizzes-tab': 'quizzes',
+  'cheatsheet-tab': 'cheatsheet'
+};
+
+const HASH_TAB_MAP = {
+  'dashboard': 'dashboard-tab',
+  'lectures': 'lectures-tab',
+  'playground': 'playground-tab',
+  'problems': 'problems-tab',
+  'quizzes': 'quizzes-tab',
+  'cheatsheet': 'cheatsheet-tab'
+};
+
+// Navigation Back Handler
+function navigateBack() {
+  if (window.history.length > 1 && window.location.hash && window.location.hash !== '#dashboard' && window.location.hash !== '') {
+    window.history.back();
+  } else {
+    switchTab('dashboard-tab');
+  }
+}
+
+// Route Handler for Browser Back / Forward and URL links
+function handleRoute() {
+  const rawHash = window.location.hash.replace(/^#\/?/, '').trim();
+  if (!rawHash || rawHash === 'dashboard') {
+    switchTab('dashboard-tab', false);
+    return;
+  }
+
+  if (rawHash.startsWith('lecture/')) {
+    const lecId = rawHash.replace('lecture/', '').trim();
+    if (APP_DATA.lectures.some(l => l.id === lecId)) {
+      currentLectureId = lecId;
+      renderLectureDetail(lecId);
+      switchTab('lecture-detail-tab', false);
+      return;
+    }
+  }
+
+  const tabId = HASH_TAB_MAP[rawHash];
+  if (tabId) {
+    switchTab(tabId, false);
+  } else {
+    switchTab('dashboard-tab', false);
+  }
+}
+
 // Navigation Setup
 function initNavigation() {
   const navButtons = document.querySelectorAll('.nav-item button');
@@ -732,13 +787,30 @@ function initNavigation() {
       closeMobileSidebar(); // Auto-close drawer on mobile when tab clicked
     });
   });
+
+  window.addEventListener('popstate', () => {
+    handleRoute();
+  });
+
+  window.addEventListener('hashchange', () => {
+    handleRoute();
+  });
+
+  // Handle initial route on page load
+  if (window.location.hash) {
+    handleRoute();
+  } else {
+    switchTab('dashboard-tab', false);
+  }
 }
 
-function switchTab(tabId) {
+function switchTab(tabId, pushHistory = true) {
   document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
   document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
 
-  const activeBtn = document.querySelector(`.nav-item button[data-tab="${tabId}"]`);
+  // Highlight parent nav item for sub-pages
+  const navTabId = (tabId === 'lecture-detail-tab') ? 'lectures-tab' : tabId;
+  const activeBtn = document.querySelector(`.nav-item button[data-tab="${navTabId}"]`);
   if (activeBtn) {
     activeBtn.parentElement.classList.add('active');
   }
@@ -748,12 +820,22 @@ function switchTab(tabId) {
     targetSection.classList.add('active');
   }
 
+  // Update Header Back Button visibility
+  const backBtn = document.getElementById('header-back-btn');
+  if (backBtn) {
+    if (tabId === 'dashboard-tab') {
+      backBtn.classList.remove('visible');
+    } else {
+      backBtn.classList.add('visible');
+    }
+  }
+
   // Update Header Title
   const pageTitle = document.getElementById('page-title');
   const titleMap = {
     'dashboard-tab': 'لوحة التحكم والنظرة العامة',
     'lectures-tab': 'قائمة المحاضرات والسكاشن',
-    'lecture-detail-tab': 'تفاصيل المحاضرة',
+    'lecture-detail-tab': currentLectureId ? (APP_DATA.lectures.find(l => l.id === currentLectureId)?.title || 'تفاصيل المحاضرة') : 'تفاصيل المحاضرة',
     'playground-tab': 'محرر الكود ومحاكي تشغيل C',
     'problems-tab': 'تمارين ومسائل لغة C البرمجية',
     'quizzes-tab': 'الاختبارات والتقييم الذاتي',
@@ -761,6 +843,18 @@ function switchTab(tabId) {
   };
   if (pageTitle && titleMap[tabId]) {
     pageTitle.textContent = titleMap[tabId];
+  }
+
+  // Update URL Hash and Browser History
+  if (pushHistory) {
+    let hash = TAB_HASH_MAP[tabId] || 'dashboard';
+    if (tabId === 'lecture-detail-tab' && currentLectureId) {
+      hash = `lecture/${currentLectureId}`;
+    }
+    const currentHash = window.location.hash.replace(/^#\/?/, '').trim();
+    if (currentHash !== hash) {
+      window.history.pushState({ tabId, lectureId: currentLectureId }, '', `#${hash}`);
+    }
   }
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -823,11 +917,10 @@ function copyTheoryCode(btn) {
 }
 
 // Open Lecture Detail View
-function openLectureDetail(lecId) {
+function openLectureDetail(lecId, pushHistory = true) {
   currentLectureId = lecId;
   renderLectureDetail(lecId);
-  switchTab('lecture-detail-tab');
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  switchTab('lecture-detail-tab', pushHistory);
 }
 
 // Render Lectures List

@@ -303,6 +303,54 @@ body {
   border-color: var(--primary-cyan);
 }
 
+.header-back-btn {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.header-back-btn.visible {
+  display: inline-flex;
+  animation: fadeInRight 0.25s ease forwards;
+}
+
+.header-back-btn:hover {
+  background: rgba(0, 242, 254, 0.12);
+  border-color: var(--primary-cyan);
+  color: var(--primary-cyan);
+  transform: translateX(3px);
+}
+
+.header-back-btn i {
+  font-size: 0.9rem;
+  transition: transform 0.2s ease;
+}
+
+.header-back-btn:hover i {
+  transform: translateX(3px);
+}
+
+@keyframes fadeInRight {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
 .header-title h2 {
   font-size: 1.25rem;
   font-weight: 800;
@@ -1524,6 +1572,12 @@ body {
 
   .header-title h2 {
     font-size: 1.05rem;
+  }
+
+  .header-back-btn {
+    padding: 6px 10px;
+    font-size: 0.78rem;
+    gap: 5px;
   }
 
   .search-box {
